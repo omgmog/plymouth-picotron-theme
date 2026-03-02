@@ -1,0 +1,52 @@
+// Picotron Plymouth theme - animated boot screen
+// Uses 3d_screensaver.gif from lexaloffle.com, extracted as PNG frames
+// 322 frames at 480x270, ~30ms each (~9.7s loop)
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+
+frame_count = 322;
+
+// Dark background
+bg_image = Image.New(screen_w, screen_h);
+bg_image.Rectangle(0, 0, screen_w, screen_h, 0.0, 0.0, 0.0, 1.0);
+bg = Sprite(bg_image);
+bg.SetPosition(0, 0, -100);
+
+// Load all frames (frame1.png - frame322.png)
+i = 0;
+while (i < frame_count) {
+    frames[i] = Image("frame" + (i + 1) + ".png");
+    i++;
+}
+
+// Centre the animation (frames are 480x270)
+anim_w = frames[0].GetWidth();
+anim_h = frames[0].GetHeight();
+anim_x = Math.Int((screen_w - anim_w) / 2);
+anim_y = Math.Int((screen_h - anim_h) / 2);
+
+anim = Sprite(frames[0]);
+anim.SetPosition(anim_x, anim_y, 0);
+
+// Plymouth refreshes at ~50Hz, GIF is ~30fps
+// Advance a frame every 2 ticks (~25fps)
+current_frame = 0;
+tick = 0;
+
+fun AnimationCallback() {
+    tick++;
+    if (tick % 2 == 0) {
+        current_frame = (current_frame + 1) % frame_count;
+        anim.SetImage(frames[current_frame]);
+    }
+}
+
+Plymouth.SetRefreshFunction(AnimationCallback);
+
+fun QuitCallback() {
+    anim.SetOpacity(0);
+    bg.SetOpacity(0);
+}
+
+Plymouth.SetQuitFunction(QuitCallback);

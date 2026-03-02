@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Picotron
+Description=Boot splash themed after the Picotron fantasy workstation
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/picotron
+ScriptFile=/usr/share/plymouth/themes/picotron/picotron.script
